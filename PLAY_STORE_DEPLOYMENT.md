@@ -186,9 +186,18 @@ Google Play requires a public URL for your Privacy Policy.
    - Data Safety questionnaire
 4. Set up your **Store Listing**:
    - Add App Title, Short Description, and Full Description (from Step 4).
-   - Upload App Icon (512x512 PNG - use `assets/icon/app_icon.png`).
-   - Upload Feature Graphic (1024x500 PNG).
-   - Upload Phone & Tablet Screenshots.
+   - **App Icon**: `assets/icon/app_icon.png` (512x512 PNG).
+   - **Feature Graphic**: `assets/feature_graphic.png` (1024x500 PNG).
+   - **Phone Screenshots (Option A - Showcase Marketing Slides)**:
+     - `assets/playstore_slide_1.png` (1080x1920, 9:16)
+     - `assets/playstore_slide_2.png` (1080x1920, 9:16)
+     - `assets/playstore_slide_3.png` (1080x1920, 9:16)
+     - `assets/playstore_slide_4.png` (1080x1920, 9:16)
+   - **Phone Screenshots (Option B - Clean Direct App Screens)**:
+     - `assets/Screenshot_1788172595.png` (1080x1920, 9:16)
+     - `assets/Screenshot_1788172600.png` (1080x1920, 9:16)
+     - `assets/Screenshot_1788172609.png` (1080x1920, 9:16)
+     - `assets/Screenshot_1788172616.png` (1080x1920, 9:16)
 5. Create a release under **Testing > Internal testing** (or Production):
    - Upload `build/app/outputs/bundle/release/app-release.aab`.
    - Add Release notes (e.g. `Initial release of DayFlow - Smart Daily Planner`).

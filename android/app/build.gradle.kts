@@ -11,6 +11,9 @@ val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    println(">>> [DayFlow Build] Loaded signing properties from: ${keystorePropertiesFile.absolutePath}")
+} else {
+    println(">>> [DayFlow Build] WARNING: key.properties NOT found, fallback to debug signing")
 }
 
 android {
@@ -41,12 +44,21 @@ android {
             if (!keyAliasProp.isNullOrBlank() && !storeFileProp.isNullOrBlank()) {
                 keyAlias = keyAliasProp
                 keyPassword = keyPasswordProp
-                storeFile = if (file(storeFileProp).isAbsolute) {
-                    file(storeFileProp)
-                } else {
-                    rootProject.file(storeFileProp)
+                
+                val candidate1 = rootProject.file(storeFileProp)
+                val candidate2 = project.file(storeFileProp)
+                val candidate3 = file(storeFileProp)
+
+                val resolvedStoreFile = when {
+                    candidate1.exists() -> candidate1.absoluteFile
+                    candidate2.exists() -> candidate2.absoluteFile
+                    candidate3.exists() -> candidate3.absoluteFile
+                    else -> candidate1.absoluteFile
                 }
+
+                storeFile = resolvedStoreFile
                 storePassword = storePasswordProp
+                println(">>> [DayFlow Build] Keystore resolved: ${resolvedStoreFile.absolutePath} (exists = ${resolvedStoreFile.exists()})")
             }
         }
     }
@@ -54,10 +66,12 @@ android {
     buildTypes {
         release {
             val releaseSigning = signingConfigs.getByName("release")
-            signingConfig = if (releaseSigning.storeFile != null && releaseSigning.storeFile!!.exists()) {
-                releaseSigning
+            if (releaseSigning.storeFile != null && releaseSigning.storeFile!!.exists()) {
+                signingConfig = releaseSigning
+                println(">>> [DayFlow Build] Configured RELEASE build type with RELEASE signingConfig")
             } else {
-                signingConfigs.getByName("debug")
+                signingConfig = signingConfigs.getByName("debug")
+                println(">>> [DayFlow Build] WARNING: Release keystore not found, using DEBUG signingConfig")
             }
 
             isMinifyEnabled = true
