@@ -1,0 +1,10 @@
+# Google Play Store Release Keystore Configuration
+# 1. Generate your upload keystore:
+#    keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+# 2. Copy this file to 'android/key.properties' (or root 'key.properties') and fill in your actual values.
+# 3. Keep 'key.properties' and '*.jks' private and never commit them to Git.
+
+storePassword=your_keystore_password
+keyPassword=your_key_password
+keyAlias=upload
+storeFile=upload-keystore.jks
